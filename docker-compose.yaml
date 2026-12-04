@@ -1,0 +1,16 @@
+services:
+  app:
+    image: sheryihab/express-app:latest
+    container_name: express-app
+    ports:
+      - "127.0.0.1:8080:8080"
+  watchtower:
+    image: nickfedor/watchtower
+    container_name: watchtower
+    environment:
+      - WATCHTOWER_CLEANUP=true
+      - WATCHTOWER_POLL_INTERVAL=60
+    command: express-app
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    
